@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Harshitha | Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- INTERNAL CSS -->
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            scroll-behavior: smooth;
+            margin: 0;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        a { text-decoration: none; }
+
+        /* NAVBAR */
+        .navbar {
+            padding: 0.5rem 1rem;
+            background-color: #1c1c2e !important;
+        }
+        .navbar-brand { font-weight: bold; color: #ff6b6b !important; }
+        .nav-link { color: #f5f7fa !important; margin: 0 5px; }
+        .nav-link:hover { color: #ff6b6b !important; }
+
+        /* HERO SECTION */
+        .hero {
+            position: relative;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            background: url('https://via.placeholder.com/1600x900') no-repeat center center/cover;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(28,28,46,0.6);
+            z-index: 0;
+        }
+        .hero-content { position: relative; z-index: 1; }
+        .hero h1 { font-size: 3rem; font-weight: bold; }
+        .hero p { font-size: 1.3rem; }
+        .hero-links a {
+            color: white; text-decoration: none; font-weight: 500;
+            margin: 0 10px; border: 1px solid white; padding: 8px 16px;
+            border-radius: 5px; transition: 0.3s;
+        }
+        .hero-links a:hover {
+            background-color: #ff6b6b; color: white; border-color: #ff6b6b;
+        }
+
+        /* SECTION TITLES */
+        .section { padding: 60px 0; }
+        .section-title {
+            text-align: center; margin-bottom: 30px;
+            font-weight: bold; font-size: 2rem; color: #1c1c2e; position: relative;
+        }
+        .section-title::after {
+            content: ""; width: 80px; height: 3px; background: #ff6b6b;
+            display: block; margin: 10px auto;
+        }
+
+        /* ABOUT */
+        .about-img { width: 100%; max-width: 320px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        #about p { margin-bottom: 10px; }
+
+        /* EDUCATION */
+        .edu-card {
+            border-left: 4px solid #ff6b6b; padding: 20px; margin-bottom: 20px;
+            background: #fff; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .edu-card h5 { margin-bottom: 8px; font-weight: 600; color: #1c1c2e; }
+        .edu-card p { margin-bottom: 5px; font-size: 0.95rem; }
+
+        /* SKILLS */
+        .skills-container { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+        .skill-card {
+            background: #fff; padding: 20px; border-radius: 12px;
+            width: 250px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: transform 0.3s;
+        }
+        .skill-card:hover { transform: translateY(-5px); }
+        .skill-name { font-weight: 600; margin-bottom: 10px; color: #1c1c2e; }
+        .progress { height: 15px; background-color: #e0e0e0; border-radius: 10px; overflow: hidden; }
+        .progress-bar { background-color: #ff6b6b; height: 100%; transition: width 1s ease-in-out; }
+
+        /* PROJECTS */
+        .project-card { position: relative; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; border-radius: 12px; }
+        .project-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.3); }
+        .project-card img {
+            transition: transform 0.3s; border-top-left-radius: 12px; border-top-right-radius: 12px;
+        }
+        .project-card:hover img { transform: scale(1.05); }
+
+        /* FOOTER */
+        footer { background: #1c1c2e; color: #f5f7fa; padding: 80px 0 40px 0; }
+        footer h2 { text-align: center; margin-bottom: 50px; font-weight: bold; color: #ff6b6b; }
+        footer .form-control { margin-bottom: 15px; border-radius: 5px; border: 1px solid #ccc; }
+        footer .btn-send { background: #ff6b6b; border: none; color: white; }
+        footer .btn-send:hover { background: #ff4b4b; }
+        .contact-info a { color: #ff6b6b; }
+        .contact-info p { margin-bottom: 10px; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1.1rem; }
+            .skills-container { gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">Portfolio</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+                <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                <li class="nav-item"><a class="nav-link" href="#footer-contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<header id="home" class="hero">
+    <div class="hero-content container">
+        <h1>Hello, I'm <strong>Harshitha</strong></h1>
+        <p class="fs-5">Web Developer | Full Stack Java Developer</p>
+        <div class="hero-links my-3">
+            <a href="mailto:harshithasrirama.08@gmail.com">Email</a>
+            <a href="https://github.com/SriramaHarshitha" target="_blank">GitHub</a>
+        </div>
+    </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+    <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="row align-items-center">
+            <div class="col-md-5 text-center mb-3">
+                <img src="Harshi2.jpeg" class="about-img" alt="Profile Image">
+            </div>
+            <div class="col-md-7">
+                <p>I am <strong>Harshitha</strong>, a passionate and detail-oriented web developer with strong knowledge in HTML, CSS, Java, JDBC, SQL, and JSP. I enjoy designing responsive websites and continuously improving my technical skills.</p>
+                <p>I am seeking opportunities where I can apply my skills, learn new technologies, and contribute to innovative projects.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="section bg-light">
+    <div class="container">
+        <h2 class="section-title">Education</h2>
+        <div class="edu-card">
+            <h5>Bachelor of Science in Computer Science</h5>
+            <p>Mohan Babu University</p>
+            <p>2022 - 2026 | CGPA: 8.41</p>
+        </div>
+        <div class="edu-card">
+            <h5>Higher Secondary Education</h5>
+            <p>Narayana Junior College</p>
+            <p>2020 - 2022 | Percentage: 88%</p>
+        </div>
+        <div class="edu-card">
+            <h5>Secondary Education</h5>
+            <p>Sri Chaitanya School</p>
+            <p>2019 - 2020 | Percentage: 95%</p>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+    <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-container">
+            <div class="skill-card"><div class="skill-name">HTML</div><div class="progress"><div class="progress-bar" style="width: 95%;">95%</div></div></div>
+            <div class="skill-card"><div class="skill-name">CSS</div><div class="progress"><div class="progress-bar" style="width: 90%;">90%</div></div></div>
+            <div class="skill-card"><div class="skill-name">SQL</div><div class="progress"><div class="progress-bar" style="width: 85%;">85%</div></div></div>
+            <div class="skill-card"><div class="skill-name">Java</div><div class="progress"><div class="progress-bar" style="width: 80%;">80%</div></div></div>
+            <div class="skill-card"><div class="skill-name">JDBC</div><div class="progress"><div class="progress-bar" style="width: 75%;">75%</div></div></div>
+            <div class="skill-card"><div class="skill-name">JSP</div><div class="progress"><div class="progress-bar" style="width: 70%;">70%</div></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section bg-light">
+    <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card project-card">
+                    <img src="https://i.pinimg.com/1200x/66/b2/cd/66b2cd9e548c41e5d8180b887229a944.jpg" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Portfolio Website</h5>
+                        <p class="card-text">A professional webpage displaying skills, education, projects, and contact details. Acts as a digital resume for recruiters.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card project-card">
+                    <img src="https://i.pinimg.com/736x/a0/fd/d0/a0fdd09acbc6144589ad64c5e2e816c5.jpg" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Responsive Business Website</h5>
+                        <p class="card-text">Fully responsive, SEO-optimized website using HTML, CSS, Flexbox. Inspired by eNno theme, multi-device compatible with smooth navigation.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card project-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRP-ciAYVH8UlH3ZaZC3NkN3ow9CrG36O5crg&s" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Student Management System</h5>
+                        <p class="card-text">Java, JDBC, and MySQL. Store and manage student data, including registration, CRUD operations, and secure login for admins and students.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer-contact">
+    <div class="container">
+        <h2>Contact Me</h2>
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <form onsubmit="return sendMessage()">
+                    <input type="text" class="form-control" placeholder="Your Name" required>
+                    <input type="email" class="form-control" placeholder="Your Email" required>
+                    <textarea class="form-control" rows="6" placeholder="Your Message" required></textarea>
+                    <button type="submit" class="btn btn-send mt-2">Send Message</button>
+                </form>
+            </div>
+            <div class="col-lg-6">
+                <div class="contact-info p-0">
+                    <p><i class="bi bi-geo-alt-fill"></i> <strong>Address:</strong> Tirupathi, India</p>
+                    <p><i class="bi bi-envelope-fill"></i> <strong>Email:</strong> <a href="mailto:harshithasrirama.08@gmail.com">harshithasrirama.08@gmail.com</a></p>
+                    <p><i class="bi bi-github"></i> <strong>GitHub:</strong> <a href="https://github.com/SriramaHarshitha" target="_blank">github.com/harshitha</a></p>
+                    <p><i class="bi bi-check-circle-fill"></i> <strong>Availability:</strong> Open for Java Full Stack Web Developer Roles</p>
+                </div>
+            </div>
+        </div>
+        <p class="mt-4 text-center">© 2026 Harshitha | All Rights Reserved</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    function sendMessage() {
+        alert("Thank you! Your message has been sent successfully.");
+        return false;
+    }
+</script>
+</body>
+</html>
